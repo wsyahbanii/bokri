@@ -1,1 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem POS & Inventory Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f4f6f9; }
+        .sidebar { min-height: 100vh; background-color: #212529; color: white; }
+        .sidebar a { color: #adb5bd; text-decoration: none; padding: 10px 15px; display: block; border-radius: 5px; margin-bottom: 5px; }
+        .sidebar a:hover, .sidebar a.active { background-color: #0d6efd; color: white; }
+        .product-card { cursor: pointer; transition: transform 0.2s; }
+        .product-card:hover { transform: scale(1.02); border-color: #0d6efd; }
+        .order-type-btn { width: 100%; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 sidebar p-3">
+            <h4 class="text-center mb-4 text-white">POS<span class="text-primary">System</span></h4>
+            
+            <p class="text-muted small text-uppercase fw-bold mb-1 mt-3">Menu Kasir</p>
+            <a href="#" class="active"><i class="bi bi-cart-plus"></i> Kasir / POS</a>
+            <a href="#"><i class="bi bi-receipt"></i> Riwayat Transaksi</a>
+
+            <p class="text-muted small text-uppercase fw-bold mb-1 mt-4">Menu Owner</p>
+            <a href="#"><i class="bi bi-box-seam"></i> Kelola Produk & Stok</a>
+            <a href="#"><i class="bi bi-graph-up"></i> Laporan Penjualan</a>
+
+            <p class="text-muted small text-uppercase fw-bold mb-1 mt-4">Menu Super Admin</p>
+            <a href="#"><i class="bi bi-people"></i> Kelola Pengguna</a>
+            <a href="#"><i class="bi bi-gear"></i> Pengaturan Sistem</a>
+
+            <div class="mt-5 p-3 bg-dark rounded border border-secondary text-center">
+                <small class="text-muted d-block">Login sebagai:</small>
+                <strong>Kasir Utama</strong>
+            </div>
+        </div>
+
+        <div class="col-md-10 p-4">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Dashboard Kasir</h2>
+                <button class="btn btn-outline-danger"><i class="bi bi-box-arrow-right"></i> Logout</button>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-white">
+                            <input type="text" class="form-control" placeholder="Cari produk atau scan barcode...">
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="card product-card h-100 text-center">
+                                        <div class="card-body p-2">
+                                            <div class="bg-light rounded mb-2" style="height: 100px; display: flex; align-items: center; justify-content: center;">
+                                                <i class="bi bi-cup-hot fs-1 text-secondary"></i>
+                                            </div>
+                                            <h6 class="card-title mb-1">Kopi Susu Gula Aren</h6>
+                                            <p class="text-primary fw-bold mb-1">Rp 18.000</p>
+                                            <small class="text-muted">Stok: 45</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card product-card h-100 text-center">
+                                        <div class="card-body p-2">
+                                            <div class="bg-light rounded mb-2" style="height: 100px; display: flex; align-items: center; justify-content: center;">
+                                                <i class="bi bi-cup-straw fs-1 text-secondary"></i>
+                                            </div>
+                                            <h6 class="card-title mb-1">Es Teh Manis</h6>
+                                            <p class="text-primary fw-bold mb-1">Rp 5.000</p>
+                                            <small class="text-muted">Stok: 120</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card product-card h-100 text-center">
+                                        <div class="card-body p-2">
+                                            <div class="bg-light rounded mb-2" style="height: 100px; display: flex; align-items: center; justify-content: center;">
+                                                <i class="bi bi-egg-fried fs-1 text-secondary"></i>
+                                            </div>
+                                            <h6 class="card-title mb-1">Nasi Goreng Spesial</h6>
+                                            <p class="text-primary fw-bold mb-1">Rp 25.000</p>
+                                            <small class="text-muted">Stok: 30</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="bi bi-cart"></i> Detail Pesanan</h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Kopi Susu Gula Aren</h6>
+                                        <small class="text-muted">2 x Rp 18.000</small>
+                                    </div>
+                                    <span class="fw-bold">Rp 36.000</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Nasi Goreng Spesial</h6>
+                                        <small class="text-muted">1 x Rp 25.000</small>
+                                    </div>
+                                    <span class="fw-bold">Rp 25.000</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="card-footer bg-white pt-3">
+                            <p class="fw-bold mb-2 small">Jalur Pesanan:</p>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6"><button class="btn btn-outline-secondary order-type-btn active">Dine In</button></div>
+                                <div class="col-6"><button class="btn btn-outline-secondary order-type-btn">Takeaway</button></div>
+                                <div class="col-4"><button class="btn btn-outline-warning order-type-btn p-1 small" style="background-color: #ffc10720;">ShopeeFood</button></div>
+                                <div class="col-4"><button class="btn btn-outline-success order-type-btn p-1 small" style="background-color: #19875420;">GrabFood</button></div>
+                                <div class="col-4"><button class="btn btn-outline-danger order-type-btn p-1 small" style="background-color: #dc354520;">GoFood</button></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-3 mt-3">
+                                <h5 class="mb-0">Total:</h5>
+                                <h3 class="mb-0 text-primary fw-bold">Rp 61.000</h3>
+                            </div>
+                            <button class="btn btn-primary w-100 py-3 fw-bold fs-5">Proses Pembayaran</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
 
